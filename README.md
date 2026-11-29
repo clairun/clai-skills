@@ -19,6 +19,7 @@ how delegated tasks report back) so agents can use their own judgement.
 | [database-migrations](database-migrations/SKILL.md) | Writing or reviewing a schema or data migration: lock plan against live traffic, failure recovery, reverse path, and testing under concurrent load. |
 | [delegation](delegation/SKILL.md) | Giving work to the agent whose role covers it, and splitting separable work across collaborators, tools, or review passes. |
 | [development-discipline](development-discipline/SKILL.md) | Implementing code changes with focused scope, clear boundaries, and behavior-focused validation. |
+| [distributed-systems-architect](distributed-systems-architect/SKILL.md) | Designing and evolving systems across services and repositories: boundaries, data ownership, contracts, failure behavior, and safe rollouts. |
 | [iterative-review](iterative-review/SKILL.md) | Shipping code: require independent review, fix validated findings, repeat until clear. |
 | [performance-measurement](performance-measurement/SKILL.md) | Measuring and reporting performance changes without mistaking errors, skipped work, or noise for gains. |
 | [project-planning](project-planning/SKILL.md) | Turning a goal into a plan before implementation starts: small deliverables with their dependencies, built in order, and the decisions only the user can make. |
