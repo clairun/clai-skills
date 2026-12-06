@@ -26,6 +26,7 @@ how delegated tasks report back) so agents can use their own judgement.
 | [project-verification](project-verification/SKILL.md) | Creating or maintaining a project-local guide to exercise real user behavior. |
 | [root-cause-debugging](root-cause-debugging/SKILL.md) | Reproducing a failure, tracing its first wrong state, and verifying the fix. |
 | [self-reflection](self-reflection/SKILL.md) | Finishing non-trivial work: THINK, WRITE, REFLECT, REVISE before handing off. |
+| [team-working-agreement](team-working-agreement/SKILL.md) | Routing product feedback, decisions, and technical work in a team with a Project Owner, Manager, and Principal Engineers. |
 | [work-ledger](work-ledger/SKILL.md) | Substantial multi-run work that needs durable scope, plan, decisions, state, and validation records. |
 
 The review skills compose: `code-review-checklist` is the review itself and
