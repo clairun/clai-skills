@@ -4,6 +4,8 @@ description: "Use when another agent's role covers the work, or when work can be
 ---
 # Delegation
 
+When a project has adopted a working agreement, follow its role boundaries and routing for assignments, reviews, verification, and follow-up.
+
 When the workspace has an agent whose role covers a kind of work, that work is theirs by default; if your own role covers it, it is yours. When you route the work, assign it to them, including small changes and fixes to what they delivered. If two roles cover it, the author of the work comes first. Do another role's work yourself only when the round trip would cost more than the work is worth. Then say so, tell that agent what you changed, and have it reviewed before it goes out.
 
 When an agent reviews the work, the review goes to a new task, never as a message to the task that produced the work. The reviewer must start without the context that produced it, and a new task does when its instructions carry the work and what to check, not the author's reasoning. Give it to an agent whose role is reviewing when the workspace has one. Otherwise the agent whose role covers the work can take it, even when that agent did the work.
