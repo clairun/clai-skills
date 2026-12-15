@@ -11,7 +11,7 @@ Choose the work each agent does. These read-only guides help agents exercise jud
 | [Review](code-review-checklist/SKILL.md) | Assess a change or audit a codebase | ✓ | ✓ | | ✓ |
 | [Investigate](root-cause-debugging/SKILL.md) | Explain failures or compare technical options | ✓ | ✓ | ✓ | ✓ |
 
-Add specialists to any role as needed.
+These are starting selections. Add Delegate to any agent that pushes, opens PRs, deploys, releases or coordinates reviews. Add specialists to any role as needed.
 
 - [Databases](database-migrations/SKILL.md) covers migrations, locks and recovery.
 - [Distributed systems](distributed-systems-architect/SKILL.md) covers service contracts, failure and rollout.
@@ -20,12 +20,19 @@ Add specialists to any role as needed.
 ## Upgrade saved selections
 
 CLAI discovers each folder's `SKILL.md`. Its frontmatter gives the display name and description.
-Saved selections use folder IDs. Missing IDs can be skipped silently. There is no automatic migration.
+Saved IDs combine the source and folder. Keep the same source when switching folders.
+CLAI can refresh the bundled catalog at startup. Missing selections can disappear from both agent instructions and the displayed count.
+
+**Before publishing**, keep this version off automatically refreshed branches until affected clients support aliases or an explicit migration.
+Verify each retired ID alone and alongside its replacement. Both cases must load the new guidance exactly once.
+The catalog cannot migrate settings or provide hidden aliases. The steps below let individual users prepare their agents.
 
 **Before refreshing**, check each agent. For every retired ID selected, add and save its replacement from the old catalog first.
 Keep the retired selection until the upgrade so you retain its guidance on the old version.
-If the replacement is already selected, keep it. After refreshing, verify the new names and remove stale selections.
-If you already refreshed, select the missing replacements now.
+If the replacement is already selected, keep it. After refreshing, verify the new names. Clear all can leave hidden IDs in place.
+If startup already refreshed the catalog, check each agent against its duties before the next run, even if its count looks right.
+Restore Delegate for anyone shipping or coordinating reviews, Plan for tracking work, Implement for maintaining verification guides
+and Review for codebase audits. Compare with prior settings if available.
 
 | Retired ID | Keep or add this ID | New name |
 |---|---|---|

@@ -30,6 +30,7 @@ Order producer and consumer changes, migrations and backfills so each deployment
 Give each step an owner, observable acceptance check, rollout gate and rollback or forward recovery path.
 Check intermediate version combinations. Flag irreversible steps and decisions that need agreement across teams.
 
+Scale the record to the decision. Support diagrams and technology choices with evidence.
 Return the system map, decision, alternatives, evidence, contracts, sequence and open questions with owners.
 If asked to record it, update the existing decision record and keep diagrams beside it. Say when to reconsider.
 Route implementation to component owners and verify the integration. A proposal grants no permission to change other systems.

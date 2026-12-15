@@ -12,9 +12,10 @@ Treat descriptions, tests and prior conclusions as claims. Reproduce the decisiv
 
 - Establish the problem, who experiences it and its scale where measurable. What if nothing changes?
 - Read the producer, installed library or protocol and trace real consumers, including external ones.
+  Drop costly work with no consumer. Check every path with the same behavior.
   Check nearby precedents and existing ways to get the same result. Identify assumptions about outside behavior.
 - Compare the smallest sound solution with all the machinery added to support this one, including state, helpers and tests.
-  For simplifications, name the replacement and why it preserves the outcome. Find rules that can drift apart.
+  For simplifications, name the replacement and why it preserves the outcome. Check for conflicting rules and comments that misstate behavior.
 
 ## Does it work?
 
@@ -35,8 +36,8 @@ Treat descriptions, tests and prior conclusions as claims. Reproduce the decisiv
 
 ## Return a decision on a change
 
-Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
-residual risks and the cheapest decisive experiment. Report actionable changes introduced by the patch. Skip style preferences.
+Cover every applicable check, even after finding a defect. Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
+residual risks and the cheapest decisive experiment. Treat missing evidence that could change the decision as an open question. Report actionable changes introduced by the patch. Skip style preferences.
 For each finding give severity, file and line or trace, trigger, impact and fix or decision needed.
 
 - **REQUEST CHANGES** for a blocker (unsafe, broken or wrong design) or major issue (likely defect, risky gap or costly complexity).
@@ -48,6 +49,8 @@ For each finding give severity, file and line or trace, trigger, impact and fix 
 Map entry points, modules, dependencies, conventions, intended design, build and test protection in a few lines.
 Apply the checks above across the scope, including existing problems. Look for duplicated rules, mixed responsibilities,
 leaks, inconsistent errors and hard-to-test boundaries. Mark uncertain usage as a question.
+Respect local conventions unless they cause harm. Length alone is no defect. Prefer removing complexity.
+Require concrete pain to justify a new layer or dependency. Scale recommendations to the project and skip filler.
 Return priorities instead of a patch verdict. Lead with up to five by value for effort, then group remaining issues by severity.
 Quote code at file and line. Give impact, concrete fix, effort (S/M/L), value (high/medium/low) and test protection.
 Order small verifiable refactors, naming tests needed first and what to leave alone with reasons.

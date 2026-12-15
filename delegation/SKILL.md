@@ -9,8 +9,8 @@ description: "Use to assign work, judge the result and run independent reviews b
 Use the role that covers the work, including your own. Prefer the original author among qualified owners.
 If doing another role's small edit costs less than routing it, say why, notify the owner and get it reviewed.
 Inside an assigned task, do the work yourself unless asked to split it. Flag any overlap with another role.
-Run independent tasks together. Sequence dependent work and keep the final decision with the requester.
-CLAI tasks have separate sessions. Results arrive automatically, sometimes more than once. Inspect stalled runs for evidence.
+Keep tightly coupled steps local when you own them. Run independent tasks together. Sequence dependent work and keep the final decision with the requester.
+CLAI tasks have separate sessions. Results arrive automatically, sometimes more than once. Inspect stalled runs before drawing conclusions.
 
 ## Write a request the recipient can use alone
 
@@ -30,6 +30,7 @@ Specify observable acceptance criteria, evidence to collect and the reply format
 ## Request an independent review
 
 Before a push, PR, deploy or release, use a fresh task with a reviewer, or another qualified independent review session.
+Never request a review by messaging the task that produced the work. Send fixes there and reviews to new tasks.
 Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
 For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.
 Send the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage. Include this request in substance.
@@ -37,8 +38,10 @@ Send the repo, fixed base and candidate IDs, intended behavior, constraints, set
 > Review the entire range read-only. Challenge need, simplicity and correctness independently.
 > Trace existing behavior and meaning through consumers. What is lost even by design? Try to disprove safety with a concrete case.
 > Return the exact revision, design and correctness conclusions, evidence even for approval, unchecked paths and remaining risks.
+> Treat missing evidence that could change the decision as an open question.
 > Give each finding a severity, location, trigger, impact and remedy or decision needed.
-> REQUEST CHANGES for blockers or major issues. Otherwise use NEEDS ANSWER for any open question.
+> REQUEST CHANGES for blockers (unsafe, broken or wrong design) or major issues (likely defect, risky gap or costly complexity).
+> Otherwise use NEEDS ANSWER for any open question.
 > APPROVE only with no blocker, major issue or open question. List minor polish separately. Leave broad builds and suites to CI where covered.
 
 ## Decide what to accept

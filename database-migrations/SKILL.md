@@ -22,8 +22,8 @@ Estimate exclusive lock duration and label measured values separately from extra
    A stronger lock requested later can deadlock even with a reader that then writes.
 4. Prefer separate transactions per table where safe. Otherwise acquire required locks at full strength up front in the
    least conflicting order. Keep unavoidable multi-table statements short. Split slow work from exclusive locks.
-5. Bound each wait. A queued exclusive request can stall later readers. PostgreSQL `lock_timeout` limits each acquisition,
-   not hold time. Setting it below `deadlock_timeout` cannot protect an already waiting application transaction.
+5. Bound each wait. A queued exclusive request can stall later readers. A waiting plain `CREATE INDEX` can block writes. PostgreSQL `lock_timeout` limits each acquisition,
+   not hold time. A value below `deadlock_timeout` can make the migration yield first, depending on how long other transactions have waited.
    A deadlock can abort a user request. Make timeout recovery and retry safe.
 
 ## Reduce disruption and prove recovery

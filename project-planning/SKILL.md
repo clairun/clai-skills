@@ -33,7 +33,7 @@ Resume existing entries. Skip routine one-off edits, conversation, read-only inv
 Start tracking if the work grows. Report missing write access. Keep reusable lessons separate from project state.
 
 Read or create `.work-ledger/index.md`. Match the request to its entry or create the next `NNN-short-slug`.
-Index by ID, title, status and updated date. Keep unrelated backlog items `open` and work only on the requested one.
+Index by ID, title, status and updated date. Log newly found unrelated work as separate `open` entries and work only on the requested one.
 Keep one entry `in-progress`. Before switching, record the stopping point and return the prior entry to `open`.
 
 Under `.work-ledger/<id>/` keep these files.
