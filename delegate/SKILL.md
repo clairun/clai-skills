@@ -29,7 +29,9 @@ Specify observable acceptance criteria, evidence to collect and the reply format
 
 ## Request an independent review
 
-Require independent review of the exact revision before shipping code in any form.
+Require independent review before shipping code in any form. Review the exact revision being delivered.
+When the delivery system generates the final commit, review the proposed result against fixed source and destination revisions.
+Repeat review if either changes.
 This includes pushing, opening or merging PRs, deploying, releasing, delivering a final patch directly or declaring work shipped.
 Use a fresh task with a reviewer or another qualified independent review session.
 Never request a review by messaging the task that produced the work. Send fixes there and reviews to new tasks.
@@ -56,6 +58,6 @@ Send confirmed defects with the original constraints and reproduction back to th
 Report defects outside your assignment to the requester. Separate flaky checks and changed requirements from author errors.
 Verify fixes against both the original outcome and the failure. Reassess complexity after each revision.
 Repeat fresh full review after every edit, including cleanup. Carry forward settled decisions with reasons, leaving new evidence open.
-Require clear reviews on the exact final revision and resolve all blockers, major issues and questions before shipping.
+Require clear reviews and resolve all blockers, major issues and questions before shipping.
 If material problems persist after about three rounds, stop and ask how to proceed with a summary of fixes and remaining issues.
 Return one conclusion with proof and limits. Review never grants permission to publish.
