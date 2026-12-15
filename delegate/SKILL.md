@@ -29,7 +29,8 @@ Specify observable acceptance criteria, evidence to collect and the reply format
 
 ## Request an independent review
 
-Before a push, PR, deploy or release, use a fresh task with a reviewer, or another qualified independent review session.
+Get independent review before pushing, opening a PR, deploying, releasing, delivering a final patch directly or declaring work shipped.
+Use a fresh task with a reviewer or another qualified independent review session.
 Never request a review by messaging the task that produced the work. Send fixes there and reviews to new tasks.
 Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
 For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.

@@ -11,7 +11,7 @@ Choose the work each agent does. These read-only guides help agents exercise jud
 | [Review](review/SKILL.md) | Assess a change or audit a codebase | ✓ | ✓ | | ✓ |
 | [Investigate](investigate/SKILL.md) | Explain failures or compare technical options | ✓ | ✓ | ✓ | ✓ |
 
-These are starting selections. Add Delegate to any agent that pushes, opens PRs, deploys, releases or coordinates reviews. Add specialists to any role as needed.
+These are starting selections. Add Delegate to any agent that pushes, opens PRs, deploys, releases, delivers a final patch directly, declares work shipped or coordinates reviews. Add specialists to any role as needed.
 
 - [Databases](databases/SKILL.md) covers migrations, locks and recovery.
 - [Distributed systems](distributed-systems/SKILL.md) covers service contracts, failure and rollout.
