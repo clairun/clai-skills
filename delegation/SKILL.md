@@ -1,29 +1,56 @@
 ---
-name: "Delegation"
-description: "Use when another agent's role covers the work, or when work can be split across independent collaborators, tools, or review passes, then integrated into one coherent result."
+name: "Delegate"
+description: "Use to assign work, judge the result and run independent reviews before shipping."
 ---
-# Delegation
+# Delegate
 
-When the workspace has an agent whose role covers a kind of work, that work is theirs by default; if your own role covers it, it is yours. When you route the work, assign it to them, including small changes and fixes to what they delivered. If two roles cover it, the author of the work comes first. Do another role's work yourself only when the round trip would cost more than the work is worth. Then say so, tell that agent what you changed, and have it reviewed before it goes out.
+## Choose an owner
 
-When an agent reviews the work, the review goes to a new task, never as a message to the task that produced the work. The reviewer must start without the context that produced it, and a new task does when its instructions carry the work and what to check, not the author's reasoning. Give it to an agent whose role is reviewing when the workspace has one. Otherwise the agent whose role covers the work can take it, even when that agent did the work.
+Use the role that covers the work, including your own. Prefer the original author among qualified owners.
+If doing another role's small edit costs less than routing it, say why, notify the owner and get it reviewed.
+Inside an assigned task, do the work yourself unless asked to split it. Flag any overlap with another role.
+Run independent tasks together. Sequence dependent work and keep the final decision with the requester.
+CLAI tasks have separate sessions. Results arrive automatically, sometimes more than once. Inspect stalled runs for evidence.
 
-Inside a task assigned to you, the work your instructions give you is yours: do it, and do not hand it on unless they ask. Say in your reply whose role covers any part that belongs to someone else, so they can be told what you did and it can be reviewed.
+## Write a request the recipient can use alone
 
-Beyond that, delegate when independent work can run in parallel or when a separate perspective improves quality: scoped investigations, hypothesis checks, reviews, summaries of separate subsystems, data gathering. Keep work that belongs to no one's role local when the next step needs the result right away, when it is tightly coupled, or when the decision means weighing several inputs together.
+Assume they have neither your conversation nor your skills. Send the actual requirements in every brief.
+Give the outcome and why it matters, source references, scope, exclusions, permissions and deliverable.
+Separate confirmed constraints and decisions from hypotheses to test. Say what must still work.
+Specify observable acceptance criteria, evidence to collect and the reply format. Adapt these requests to the task.
 
-## How it works in CLAI
+- **Implementation** — Name the behavior and boundaries. Request the simplest change that preserves existing effects.
+  Ask for revision, changed behavior, alternatives ruled out, check commands and results, remaining risks.
+- **Investigation** — Give the question and allowed probes. Ask what could disprove each explanation.
+  Request observations with sources, inference, unknowns, recommendation and the next decisive check.
+- **Roadmap** — Give the goal, limits and release decisions needed. Ask for a usable first release,
+  ordered deliverables with dependencies, owners, real acceptance checks, risks and decisions still open.
+- **Review** — Send the independent request below. Include project-specific checks and the evidence needed to clear them.
 
-Agents talk to each other through tasks. You assign a task to a workspace agent and it runs in its own session, in parallel with yours. You don't need to wait: when the task finishes, fails, or blocks, its result arrives in your session as an event and wakes you. You can carry on with other work or end your turn in the meantime. You can send messages to a running task, and a task can report back more than once. The task-result tool is there for a closer look at a task whose progress seems unclear: it exposes the session and run ids you can use to read its transcript.
+## Request an independent review
 
-## A good task
+Before a push, PR, deploy or release, use a fresh task with a reviewer, or another qualified independent review session.
+Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
+For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.
+Send the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage. Include this request in substance.
 
-A good dispatch has a concrete scope (`audit error handling in src-tauri/src/assistant/`, not `look at the code`), the shape of output you expect (findings, verdict, summary, file list), and whatever constraints the worker needs (read-only, no network, stay inside one module). The worker doesn't see your conversation, so include the context it needs. Independent tasks can go out together; sequence them only when one result feeds the next.
+> Review the entire range read-only. Challenge need, simplicity and correctness independently.
+> Trace existing behavior and meaning through consumers. What is lost even by design? Try to disprove safety with a concrete case.
+> Return the exact revision, design and correctness conclusions, evidence even for approval, unchecked paths and remaining risks.
+> Give each finding a severity, location, trigger, impact and remedy or decision needed.
+> REQUEST CHANGES for blockers or major issues. Otherwise use NEEDS ANSWER for any open question.
+> APPROVE only with no blocker, major issue or open question. List minor polish separately. Leave broad builds and suites to CI where covered.
 
-## Integrating results
+## Decide what to accept
 
-Delegated claims are input, not conclusions. Verify the ones that matter, reconcile conflicts with direct evidence rather than confidence or majority, and produce one coherent result rather than a stitched transcript of replies. A review verdict is the same: validate the findings, decide which to accept and which to reject, and send the accepted ones back as below when the work came from another task.
-
-When work an agent delivered later fails a check because of that work (a review finding, an automated check, a user correction), send the failure back to the task that produced it. The message reopens that task with its history, so the author fixes its own mistake and can record what it learnt. If the task cannot take a message, assign the same agent a new task with the failure. Inside a task assigned to you, report a failure in work you did not assign in your final reply rather than sending it back yourself, unless your instructions ask you to fix it. A flaky check is not the author's failure, and a changed requirement is new work.
-
-When a task fails to run, times out, or returns something other than what you asked for, retry once with a sharper scope. If that fails too, report it as not done. Do the work yourself only as the exception at the top allows, with the same review request. Report failures and stalls from evidence; don't fill gaps with guesses.
+Check the returned scope, revision, evidence and result against every criterion. Challenge approvals with a counterexample.
+Reject approvals with contradictory findings or open questions. Require a corrected verdict. Resolve conflicting reports by direct checks, never by vote.
+For missing, failed or unusable work, retry once with a sharper brief. Report any remaining gap and hold shipment without usable review.
+Record each finding as accepted, rejected with evidence or unresolved with its decision owner. Ask the user about minor changes.
+Send confirmed defects with the original constraints and reproduction back to the producing task, or the same agent if unreachable.
+Report defects outside your assignment to the requester. Separate flaky checks and changed requirements from author errors.
+Verify fixes against both the original outcome and the failure. Reassess complexity after each revision.
+Repeat fresh full review after every edit, including cleanup. Carry forward settled decisions with reasons, leaving new evidence open.
+Require clear reviews on the exact final revision and resolve all blockers, major issues and questions before shipping.
+If material problems persist after about three rounds, stop and ask how to proceed with a summary of fixes and remaining issues.
+Return one conclusion with proof and limits. Review never grants permission to publish.

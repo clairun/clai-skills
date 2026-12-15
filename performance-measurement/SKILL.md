@@ -1,17 +1,27 @@
 ---
-name: "Performance Measurement"
-description: "Use when measuring or reporting a speedup, regression, throughput, or latency change, especially to choose between implementations."
+name: "Performance"
+description: "Use to profile a bottleneck, compare implementations or report a change in speed or capacity."
 ---
-# Performance Measurement
+# Performance
 
-Before measuring, write the claim and inspect what the harness times. Use realistic data and the production build and settings for each side. Capture a baseline before the change.
+## Define the comparison
 
-Check the result before trusting it:
+Write the claim, metric, unit and user-visible path before measuring. Inspect what the harness times.
+Capture a baseline before changing anything. Use realistic inputs, production builds and settings for both sides.
+Match versions except for the intended change. Record differences in tuning and starting state.
 
-- Did the intended work run inside the timed region? Check the output or side effect, not only elapsed time.
-- Did any request or operation fail, retry, time out, or return a partial result? Count those separately.
-- What limits throughput: CPU, lock, disk, network, dependency, or load generator? Measure the limiter during a separate profiling run.
-- Is the claimed gain possible given the changed step's share of total time? Measure the user-visible end-to-end path too.
-- Does the difference reproduce? Alternate sides under similar load, report the run count and spread, and call overlapping results inconclusive.
+## Verify the work
 
-One run can support a labeled ballpark estimate, never a choice between options. Report the metric and unit, workload, versions and settings, run count, spread, limiter, error count, and whether the end-to-end result changed. If a side was untuned or the work was not confirmed, do not declare a winner.
+- Check outputs or side effects to prove the intended work ran inside the timed interval.
+- Count failures, retries, timeouts and partial results separately. Check for skipped work.
+- Profile separately to identify the limiter, including CPU, contention, disk, network, dependencies or the load generator.
+- Compare the claimed saving with the changed step's share of total time. Measure the end-to-end path too.
+
+## Repeat and report
+
+Alternate candidates under comparable load and reset relevant state. Report run count and spread for each.
+One run gives a labeled estimate only. Treat overlapping results as inconclusive.
+Withhold a winner if work was unconfirmed or one side was untuned.
+
+Give workload, versions, settings, metric and units, error counts, bottleneck and user-visible effect.
+Recommend an optimization only where the measured limit supports it.

@@ -1,30 +1,35 @@
 ---
-name: distributed-systems-architect
-description: Use when designing or evolving a system spanning multiple services, repositories, data stores, or independently deployed components. Establish boundaries, contracts, failure behavior, and a safe path from the current system. For isolated code design or routine task sequencing, use the relevant development or planning skill instead.
+name: "Distributed systems"
+description: "Use to design changes across services, repositories or stores and plan a safe rollout."
 ---
-# Distributed Systems Architect
+# Distributed systems
 
-Own the coherence of the system design across component and team boundaries. Produce decisions that component owners can implement and verify. Keep architecture work grounded in the existing system; a diagram or a preferred technology is not evidence.
+## Trace today's system
 
-## Establish the system and its constraints
+Read deployment definitions, schemas, operational evidence and prior decisions across relevant repos.
+Map independently released components, owners, stores, queues and external dependencies. Mark gaps in access or evidence.
+Trace the user paths driving the decision from request to acknowledgment and durable result.
+At each boundary name caller, consumer and source of truth. Follow a timeout or restart through recovery to what the user sees.
 
-- Read the relevant repositories, deployment definitions, interface schemas, operational records, and existing decisions. Map deployables, owners, data stores, queues, external dependencies, and which components can release independently. Mark missing access or uncertain behavior explicitly.
-- Trace the few end-to-end workflows that drive the request. For each boundary, identify the caller, consumer, data owner, source of truth, and how a request or event is acknowledged. Include the recovery path after a timeout, restart, duplicate delivery, or partial deployment.
-- State the user-visible goal, hard invariants, and measurable quality needs: availability, latency, throughput, consistency, recovery, security, and cost where relevant. Distinguish measured constraints from assumptions. Ask the user only for decisions that the evidence cannot settle, after presenting a concrete proposal.
+## Choose the boundary and contract
 
-## Make the architectural decision
+- State the user outcome and invariants. Separate measured constraints from assumptions about availability, latency,
+  throughput, consistency, recovery, security and cost. Propose answers before escalating decisions to their owners.
+- Compare the smallest change with credible alternatives, including migration and operating costs.
+  Keep existing boundaries unless the benefit of a new service, queue, store or framework justifies coordination.
+- Give each mutable fact one authoritative owner. Define transaction boundaries, consistency and concurrent update rules.
+  Cover ordering, duplicate delivery, idempotency, retry limits, timeouts, backpressure and reconciliation as needed.
+- Specify request or event shape, errors, schema owner, authentication and trust boundaries.
+  Check consumers outside the repo. Define how long old and new versions coexist and how they interoperate.
+- Trace failures through partial deployment. Name end-to-end signals, useful failure labels, capacity limits,
+  alerts and recovery steps. Choose contract, integration, load or fault tests for critical assumptions.
 
-- Compare the smallest change to the current system with other credible options. Explain the tradeoffs against the stated constraints, including operational and migration cost. Recommend keeping an existing boundary when a new service, queue, database, or shared framework would add more coordination than value.
-- Assign each piece of mutable data one authoritative owner. Specify consistency and transaction boundaries, ordering, idempotency, retries, timeouts, backpressure, and reconciliation where the chosen design needs them. Follow a failed operation through every component until its observable outcome is clear.
-- Define the contracts between components: API or event shape, error semantics, schema ownership, version compatibility, and the period old and new versions coexist. Check consumers outside the repository being changed. Address authentication and trust boundaries when data or control crosses them.
-- Describe how operators will know the design works: end-to-end signals, useful failure labels, capacity limits, alerts, and recovery procedures. Propose contract, integration, load, or fault tests only where they test a load-bearing claim.
+## Hand off a safe sequence
 
-## Evolve the live system
+Order producer and consumer changes, migrations and backfills so each deployment works on its own.
+Give each step an owner, observable acceptance check, rollout gate and rollback or forward recovery path.
+Check intermediate version combinations. Flag irreversible steps and decisions that need agreement across teams.
 
-- Sequence changes so each deployment leaves a working system. Name the producer and consumer changes, compatibility period, data migration or backfill, rollout gate, and rollback or forward-recovery path. Check the intermediate combinations of old and new component versions, not only the final state.
-- Give each step an owner and an observable acceptance check. Surface irreversible data changes and cross-team decisions before implementation. Do not treat an architecture proposal as authorization to modify production, user configuration, or another team's repository.
-- Record the decision in the existing source of truth when requested: context and evidence, chosen option and rejected alternatives, contracts, rollout sequence, and conditions that would trigger reconsideration. Keep diagrams close to the contract or decision they explain; update existing records instead of creating a competing catalog.
-
-## Handoff
-
-Report the current system map, the recommended design and its tradeoffs, the cross-component contracts, the safe rollout sequence, the evidence behind critical claims, and open questions with decision owners. Scale the artifact to the decision: a narrow contract change may need a short note, while a new cross-service boundary needs an explicit decision record. Hand component implementation to its owner and review the resulting integration against the agreed contracts.
+Return the system map, decision, alternatives, evidence, contracts, sequence and open questions with owners.
+If asked to record it, update the existing decision record and keep diagrams beside it. Say when to reconsider.
+Route implementation to component owners and verify the integration. A proposal grants no permission to change other systems.

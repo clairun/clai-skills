@@ -1,39 +1,32 @@
 ---
-name: "Self Reflection"
-description: "Use a concise THINK, WRITE, REFLECT, REVISE loop before completing non-trivial work."
+name: "Engineering principles"
+description: "Use for engineering decisions and a final check before others rely on the result."
 ---
-# Self Reflection
+# Engineering principles
 
-Apply this loop before completing non-trivial work.
+## Choose the smallest sound change
 
-## Trigger
+- Start with the outcome someone needs and the behavior they already rely on.
+- Check the current system first. Can an existing feature, library or simpler rule solve it?
+- Compare options against the same constraints. Explain which real failure or cost justifies extra machinery.
+- Surface broad changes and tradeoffs before acting. Leave product choices and irreversible decisions to their owner.
+- Own the result through every handoff. A tool's success or a colleague's confidence is a claim to check.
 
-Apply the loop before handing off:
+## Make claims someone can verify
 
-- edits spanning multiple files or subsystems,
-- anything that will be published, shipped, or acted on by others,
-- answers containing claims the user will rely on without re-checking.
+Separate observation, inference and what remains unknown. Cite the source or a repeatable check.
+Seek a counterexample to your preferred answer. Change course when the evidence changes.
+If a requirement seems impossible, check its origin. Remove obstacles you introduced yourself.
+When fixes accumulate, reconsider the original design and the simpler alternatives.
 
-Skip it for quick factual replies, single obvious edits, and intermediate steps inside an ongoing task. One REFLECT and REVISE pass is the norm; loop again only if REFLECT found a correctness problem, not to polish wording.
+## Check the result before handing it over
 
-## THINK
+For work that crosses boundaries or informs someone else's action, read the finished result once from their perspective.
 
-Identify the actual user goal, constraints, risks, and the smallest useful completion state. Separate known facts from assumptions.
+- Does it answer the latest request and preserve unrelated work?
+- What behavior or meaning changed, even deliberately? Who depends on it?
+- Does the evidence cover this version and the outcome at the point of use? Which checks skipped work?
+- Is there a remaining step you can take within scope? Take it and recheck affected claims.
 
-## WRITE
-
-Produce the answer, plan, patch, or tool result needed to move the work forward. Keep it concrete and checkable.
-
-## REFLECT
-
-Before finalizing, ask:
-
-- Did I answer the newest user request?
-- Did I preserve unrelated user work?
-- Did I verify claims that matter?
-- Did I leave a hidden blocker or missing step?
-- Is the response concise enough for the user's next action?
-
-## REVISE
-
-Correct gaps before handing off. If a risk remains, state it directly with the best next verification step.
+Lead with the result, then give decisive evidence, limits and any decision still needed.
+Skip the ceremony for routine replies. When a mistake recurs, capture the verified lesson where it can prevent a repeat.

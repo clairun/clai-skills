@@ -1,30 +1,40 @@
 ---
-name: "Development Discipline"
-description: "Use when implementing code changes with focused scope, local consistency, concise comments, and practical validation."
+name: "Implement"
+description: "Use to change code, test behavior or maintain a guide for exercising the real product."
 ---
-# Development Discipline
+# Implement
 
-Use this skill when editing or creating code. The goal is to ship a small, readable change that fits the existing codebase.
+## Make a focused change
 
-## Work style
+Read nearby code, callers, tests and run instructions. Follow local naming, error handling and test patterns.
+Before replacing a call, inspect its implementation at the installed version. List its effects, including failures and persistence.
+Preserve each effect or surface the intended change and its impact. Reuse existing capabilities before adding helpers.
+Keep unrelated cleanup out of the diff. Explain what you left out for simplicity.
 
-- Read the surrounding code before editing. Follow local patterns, naming, error handling, and test style unless they are actively harmful.
-- Keep the diff scoped to the requested behavior. Do not mix unrelated refactors, formatting churn, or speculative cleanup into the change.
-- Prefer clear code over explanatory scaffolding: better names, simpler control flow, and smaller helpers should carry most of the meaning.
-- Add tests in proportion to risk. Test observable behavior: a wrong result or missing effect should fail, while an internal refactor should pass.
-- Before handing off, inspect the final diff as a human reviewer would: remove churn, stale notes, dead paths, and accidental complexity.
+- Validate external input at the boundary. Pass typed values inward without repeating checks.
+- Model ownership and valid states explicitly when flags or branches become hard to keep consistent.
+- Check retries, duplicate calls and recovery after partial writes. Make failures visible where callers can act.
+- Comment only to explain intent, an invariant or an external constraint. Keep it short and close to the code.
+  Correct stale comments and avoid repeating rules or referring to temporary files or another repo's line numbers.
 
-## Design
+## Prove the final behavior
 
-- Validate external input at its boundary and pass typed values inward. Avoid repeated guards for states internal types already exclude.
-- Model states and ownership explicitly when branches or synchronized booleans grow. Keep simpler local code when it already expresses the rule.
-- For operations that can retry or resume, check what happens after a duplicate call or partial prior run.
+Test the agreed contract, real regressions and explicit boundaries. Someone who never saw earlier drafts should understand each assertion.
+Check observable results and side effects. Include cases that would fail if old behavior were lost or the fix were absent.
+Run focused checks proportional to risk. Inspect skips and warnings. State what remains for CI or needs access.
+Read the full final diff, cut churn and recheck anything affected. Return the revision, behavior changes, checks, results and risks.
 
-## Comments
+## When a reusable verification guide is needed
 
-Default to none. A comment earns its place when it carries intent, an invariant, or an external constraint that the code can't express; keep it short and next to the code it explains. If simple code seems to need a comment, try clearer code first. State a rule once: copies drift, and a long explanatory block usually means the rule should be simpler. Don't assert what you haven't verified, and don't cite scratch paths or another repo's line numbers. When editing nearby code, update or delete stale comments and leave useful ones alone.
+Use the project's harness. Write actual commands, routes and selectors in the project guide.
+Map each important path to its entry point, action and observable success state.
 
-## Validation
+1. Launch an isolated instance and give a readiness signal.
+2. Check health, version, dependencies and access before driving it.
+3. Perform the user action through the real interface.
+4. Capture visible state and external effects. Say where proof is saved.
+5. Stop only resources this run started, clean up its data and preserve proof.
 
-- Run the narrowest meaningful checks that prove the change works.
-- If a check is unavailable, too expensive, or delegated to CI, say that directly with the residual risk.
+Before calling a new guide ready, run all five steps for at least one feature.
+On maintenance, compare every mapped path with source and exercise each live.
+Record exact prerequisites for unreachable paths and report regressions without weakening checks.

@@ -1,13 +1,33 @@
 ---
-name: "Root Cause Debugging"
-description: "Use when diagnosing a bug or recurring failure: reproduce it, trace the first wrong state, fix the cause, and verify the real behavior."
+name: "Investigate"
+description: "Use to answer an open technical question, compare options or find the cause of a failure."
 ---
-# Root Cause Debugging
+# Investigate
 
-1. State the expected behavior, the observed failure, and a small way to reproduce it. Read the actual error and state before forming a theory.
-2. Trace backward from the symptom through producers and boundaries until you find the first wrong decision or missing handling of a legitimate state. Instrument the path when evidence is missing.
-3. Decide whether the failing state is valid. If valid, handle it where the contract requires. If invalid, fix its producer. A guard, retry, or swallowed error at the symptom is not a root-cause fix.
-4. Search for the same fault pattern in sibling paths, including persistence and restart paths when relevant.
-5. Verify the reproduction fails before the fix and succeeds after it when practical. Otherwise use the closest real check and state what remains unverified.
+## Frame a question you can settle
 
-If two fixes based on the same assumption fail, write down that assumption and test it before another edit. Keep the final report to the cause, evidence, fix, and verification.
+What decision will the answer change? Identify the relevant version, environment, paths and constraints.
+Read the actual inputs, state and errors. Distinguish a requirement from someone's explanation of how it works.
+List plausible explanations, including ordinary configuration or expected behavior. Say what would rule each out.
+
+## Choose the smallest decisive check
+
+- Follow a claim to its source, then to the caller or consumer that depends on it.
+- Compare alternatives under the same conditions, including keeping the current behavior.
+- Vary one input at a time. Use a known case to confirm the probe can detect the difference.
+- Record commands, versions and observations. If sources disagree, explain the difference or identify the missing evidence.
+- Stay within the investigation's permissions. A recommendation alone gives no authority to make changes.
+
+## For a failure
+
+1. State expected and actual behavior and find a small reproduction.
+2. Trace back through boundaries to the first wrong state or missing handling. Instrument gaps when permitted.
+3. If the state is valid, handle it where the contract requires. Otherwise correct its producer.
+   Check whether a guard, retry or swallowed error merely hides the failure.
+4. Look for the same cause in sibling paths, stored data and restarts.
+5. When fixing, demonstrate failure before and success after on the real path. If blocked, give the closest check and its limits.
+
+If two attempted fixes share a failed assumption, write it down and test it before another edit.
+
+Report the answer or cause, direct evidence, inferences and unknowns. Compare viable options and tradeoffs.
+Give the recommendation or verified fix and the next check that could change the conclusion.

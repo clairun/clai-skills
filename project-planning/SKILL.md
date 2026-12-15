@@ -1,41 +1,47 @@
 ---
-name: "Project Planning"
-description: "Use when turning a goal into a plan before implementation starts: split the work into small deliverables and their dependencies, build them in order, and settle what only the user can decide."
+name: "Plan"
+description: "Use to turn a goal into reviewable units and track substantial work across runs."
 ---
-# Project Planning
+# Plan
 
-Plan before implementation when the goal holds several deliverables that can each be reviewed separately, or needs more than one worker. Skip it for a change that can be built and checked as one unit. The output is a written plan the user has approved.
+Draft a written plan before work with several deliverables or multiple workers. Skip it for one self-contained change.
+Check claims about the existing system against its source. Propose answers before asking questions.
 
-## Deliverables and dependencies
+## Write one roadmap
 
-A unit is one change reviewed by itself. Plan the work as units of two kinds.
+State the goal, smallest useful first release and design. Mark assumptions. Make each hard constraint checkable.
+Include what must never happen, which data leaves the system and who receives it, even if the answer is none.
+Name who merges, releases and publishes. Record decisions and their owners, open questions, risks and unverified claims.
 
-- **Deliverables.** Each is one behaviour someone can see working, small enough to review in one sitting and to release without the ones after it.
-- **Dependencies.** What must exist before a deliverable can be built: a stored field, an interface, a change to a shared component. A dependency has no visible result of its own; if it has one, it is a deliverable. Its review asks whether existing behaviour is safe and whether it gives its deliverable what it needs.
+Use one list in build order. Give each unit an owner and an acceptance check. Review each unit separately.
 
-List the deliverables in build order and, under each, the dependencies it is the first to need. That one list is the build sequence: each dependency lands immediately before the first deliverable that needs it, and a dependency no deliverable names is not built. A dependency built next to its consumer is shaped by a real need; one built early is shaped by a guess.
+- A **deliverable** is one visible behavior small enough to review in one sitting and release without later work.
+  Specify where and how to exercise it for real and what success looks like.
+- A **dependency** enables a deliverable without visible behavior of its own. If visible, make it a deliverable.
+  List each dependency under its first consumer and build it immediately before that consumer. Skip unused dependencies.
+  Check that it protects existing behavior and supplies exactly what the consumer needs.
+- Give substantial algorithms such as parsers their own unit.
 
-Exercise each deliverable for real before starting the next; a passing test is not that. Every step then leaves a working system, and what you learn can still change the rest.
+Start implementation once the user approves the plan, explicitly confirms the data assumption and the first unit has no blocking questions.
+Ask for any missing decision. Settle visible behavior before each unit and include its hard constraints in assignments.
+Exercise each deliverable for real before the next, even with passing tests. Keep the system working after each step.
+When an answer changes, update the plan and all affected units. Reopen review of changed behavior.
 
-Give a substantial algorithm (a parser, a state machine) its own unit. Settle what the user will see before a unit starts: a change of mind after review reopens the review.
+## Keep a ledger when work spans runs, subsystems or handoffs
 
-## Settle during planning
+Resume existing entries. Skip routine one-off edits, conversation, read-only investigations and memory updates.
+Start tracking if the work grows. Report missing write access. Keep reusable lessons separate from project state.
 
-Do not open with a questionnaire. A user can rarely answer in the abstract, and answers given before seeing a design do not hold. Draft the plan with your best answer to each of these, taken from the request and the existing system, mark it as an assumption, and let the user correct it:
+Read or create `.work-ledger/index.md`. Match the request to its entry or create the next `NNN-short-slug`.
+Index by ID, title, status and updated date. Keep unrelated backlog items `open` and work only on the requested one.
+Keep one entry `in-progress`. Before switching, record the stopping point and return the prior entry to `open`.
 
-- the first release: the fewest deliverables that are useful without the rest;
-- what must never happen, especially what data leaves the system and to whom;
-- who merges, releases, and publishes;
-- where each deliverable can be exercised for real.
+Under `.work-ledger/<id>/` keep these files.
 
-Ask the user to confirm the data assumption explicitly; a wrong guess there is the expensive one. If an answer changes later, that is a plan change: update the plan and every unit it affects.
+- `scope.md` records goal, boundaries and exclusions.
+- `plan.md` holds the roadmap or steps and checks for a single change.
+- `state.md` records dated progress, blockers and next steps. Update it and the index after each run.
+- Append consequential choices and pivots to `decisions.md` with reason, alternative, evidence and result.
+- At validation, record commands, observations, outcomes, review evidence and proof links in `validation.md`.
 
-## The plan
-
-One document: the goal and first release; hard constraints, each as a rule a reviewer can check; the design, with claims about the existing system checked against its source; decisions and who made them; the deliverables with their dependencies, in build order; open questions and who decides each; what is not verified.
-
-When assigning a unit, include the hard constraints that apply to it: a worker sees its task, not the plan. The Delegation skill covers writing those tasks, Iterative Review the review loop, Project Verification real-world checks, and Work Ledger keeping state once work begins.
-
-## Ready to implement
-
-Start when the user has approved the plan and confirmed the data assumption, and no open question blocks the first unit. Otherwise say what is missing and ask.
+Mark `completed` only after recording validation. Use `closed` with a reason for abandoned or superseded work.
