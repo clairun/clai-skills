@@ -6,6 +6,7 @@ Choose the work each agent does. These read-only guides help agents exercise jud
 |---|---|:---:|:---:|:---:|:---:|
 | [Engineering principles](engineering-principles/SKILL.md) | Challenge assumptions and check your own work | ✓ | ✓ | ✓ | ✓ |
 | [Delegate](delegate/SKILL.md) | Assign work, accept results and run independent reviews | ✓ | ✓ | | |
+| [Specify](specify/SKILL.md) | Decide how a feature should behave with the user | ✓ | ✓ | | |
 | [Plan](plan/SKILL.md) | Order deliverables and track decisions across runs | ✓ | ✓ | | |
 | [Implement](implement/SKILL.md) | Change code and exercise the real feature | | ✓ | ✓ | |
 | [Review](review/SKILL.md) | Assess a change or audit a codebase | ✓ | ✓ | | ✓ |

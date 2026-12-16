@@ -9,7 +9,10 @@ Check claims about the existing system against its source. Propose answers befor
 
 ## Write one roadmap
 
-State the goal, smallest useful first release and design. Mark assumptions. Make each hard constraint checkable.
+When an approved specification exists, link it and map each unit to its relevant examples and constraints.
+Reuse settled decisions without copying the specification. Reopen a choice if new evidence changes its consequences.
+Without a specification, capture the goal, smallest useful first release and design directly in the roadmap.
+Mark assumptions. Make each hard constraint checkable.
 Include what must never happen, which data leaves the system and who receives it, even if the answer is none.
 Name who merges, releases and publishes. Record decisions and their owners, open questions, risks and unverified claims.
 
