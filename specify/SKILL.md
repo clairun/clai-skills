@@ -34,4 +34,5 @@ Use the shortest form that preserves the decisions. Update an existing spec when
 
 Read the result as a user and as an implementer. Could two teams follow it and produce materially different experiences?
 Resolve that ambiguity or surface the choice. Leave implementation details open unless they constrain the outcome.
-Link the agreed specification from any delivery plan. Design work alone grants no permission to build or publish.
+For handoff, share an accessible link or include the decisions, examples and open choices in the brief.
+Design work alone grants no permission to build or publish.

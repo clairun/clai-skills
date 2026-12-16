@@ -9,10 +9,9 @@ Check claims about the existing system against its source. Propose answers befor
 
 ## Write one roadmap
 
-When an approved specification exists, link it and map each unit to its relevant examples and constraints.
-Reuse settled decisions without copying the specification. Reopen a choice if new evidence changes its consequences.
-Without a specification, capture the goal, smallest useful first release and design directly in the roadmap.
-Mark assumptions. Make each hard constraint checkable.
+State the goal, smallest useful first release and technical design. Mark assumptions. Make each hard constraint checkable.
+Link each unit to relevant examples and constraints in a specification readers can open. Otherwise record them in the roadmap.
+Reuse decisions the user has made, including those in chat. Keep proposals separate. Open choices block only the units that depend on them.
 Include what must never happen, which data leaves the system and who receives it, even if the answer is none.
 Name who merges, releases and publishes. Record decisions and their owners, open questions, risks and unverified claims.
 
@@ -28,7 +27,8 @@ Use one list in build order. Give each unit an owner and an acceptance check. Re
 Start implementation once the user approves the plan, explicitly confirms the data assumption and the first unit has no blocking questions.
 Ask for any missing decision. Settle visible behavior before each unit and include its hard constraints in assignments.
 Exercise each deliverable for real before the next, even with passing tests. Keep the system working after each step.
-When an answer changes, update the plan and all affected units. Reopen review of changed behavior.
+When a decision changes, update the specification and its examples if present, then the roadmap and affected units before handoff.
+If the source cannot be edited, record the correction in the roadmap and flag what it supersedes. Reopen review of changed behavior.
 
 ## Keep a ledger when work spans runs, subsystems or handoffs
 
