@@ -10,7 +10,7 @@ For a small, clear request, a worked example in chat may settle everything.
 
 ## Work through the choice together
 
-Check existing behavior and constraints against the product, source or documentation. Distinguish evidence from assumptions.
+Trace the user’s actual path before describing today’s experience. Distinguish defaults from fallbacks and observed behavior from assumptions.
 If feasibility could reverse the recommendation, identify the smallest check and run it when authorized.
 Keep unverified capabilities visible in the proposal.
 
@@ -28,7 +28,6 @@ Use the shortest form that preserves the decisions. Update an existing spec when
 
 - Define the smallest useful outcome, what remains unchanged and what is deliberately out of scope.
 - Trace a realistic example from trigger to observable result. Add the failure or boundary cases that distinguish plausible interpretations.
-  For example, if two operations overlap and one ends, what should the user still see?
 - Identify who can act, who can observe the result and which information crosses boundaries when relevant.
 - Give a check that would catch a plausible wrong implementation. State what must never happen, including during failure or recovery.
 - Separate agreed behavior from proposed defaults, unresolved decisions and assumptions. Name who can settle each material gap and what it blocks.
