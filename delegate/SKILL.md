@@ -6,7 +6,7 @@ description: "Use to assign work, judge the result and run independent reviews b
 
 ## Choose an owner
 
-Use the role that covers the work, including your own. Prefer the original author among qualified owners.
+Use the role that covers the work, including your own. Prefer the original author for implementation and fixes. Assign independent QA to a qualified tester who did not implement the change or to a fresh independent session.
 If doing another role's small edit costs less than routing it, say why, notify the owner and get it reviewed.
 Inside an assigned task, do the work yourself unless asked to split it. Flag any overlap with another role.
 Keep tightly coupled steps local when you own them. Run independent tasks together. Sequence dependent work and keep the final decision with the requester.

@@ -2,15 +2,16 @@
 
 Choose the work each agent does. These read-only guides help agents exercise judgment within your instructions and permissions.
 
-| Core skill | Use it to | Manager | Principal | Developer | Reviewer |
-|---|---|:---:|:---:|:---:|:---:|
-| [Engineering principles](engineering-principles/SKILL.md) | Challenge assumptions and check your own work | ✓ | ✓ | ✓ | ✓ |
-| [Delegate](delegate/SKILL.md) | Assign work, accept results and run independent reviews | ✓ | ✓ | | |
-| [Specify](specify/SKILL.md) | Decide how a feature should behave with the user | ✓ | ✓ | | |
-| [Plan](plan/SKILL.md) | Order deliverables and track decisions across runs | ✓ | ✓ | | |
-| [Implement](implement/SKILL.md) | Change code and exercise the real feature | | ✓ | ✓ | |
-| [Review](review/SKILL.md) | Assess a change or audit a codebase | ✓ | ✓ | | ✓ |
-| [Investigate](investigate/SKILL.md) | Explain failures or compare technical options | ✓ | ✓ | ✓ | ✓ |
+| Core skill | Use it to | Manager | Principal | Developer | Reviewer | QA |
+|---|---|:---:|:---:|:---:|:---:|:---:|
+| [Engineering principles](engineering-principles/SKILL.md) | Challenge assumptions and check your own work | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [Delegate](delegate/SKILL.md) | Assign work, accept results and run independent reviews | ✓ | ✓ | | | |
+| [Specify](specify/SKILL.md) | Decide how a feature should behave with the user | ✓ | ✓ | | | |
+| [Plan](plan/SKILL.md) | Order deliverables and track decisions across runs | ✓ | ✓ | | | |
+| [Implement](implement/SKILL.md) | Change code and exercise the real feature | | ✓ | ✓ | | |
+| [QA](qa/SKILL.md) | Scope testing and independently verify product behavior | ✓ | ✓ | | | ✓ |
+| [Review](review/SKILL.md) | Assess a change or audit a codebase | ✓ | ✓ | | ✓ | |
+| [Investigate](investigate/SKILL.md) | Explain failures or compare technical options | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 These are starting selections. Add Delegate to any agent that coordinates reviews or ships code in any form.
 Add specialists to any role as needed.
