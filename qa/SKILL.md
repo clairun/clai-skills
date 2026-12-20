@@ -8,6 +8,8 @@ description: "Use to scope or assign risk-based QA, independently exercise produ
 
 Start with the user journey, the expected result and the most costly plausible failure. Read the agreed behavior and the change. Prioritize data loss, unintended access and broken core workflows where exposed.
 
+For independent verification, choose a qualified tester who did not implement the change or use a fresh independent session. Label the author’s checks as self-tests. If independence is required and unavailable, report the gap.
+
 When assigning QA, give the tester the revision, environment, permissions, acceptance criteria and available evidence. Name the uncertainty to resolve. Let the tester choose the smallest check that could disprove the claim.
 
 Check which paths CI and earlier runs actually exercised, including skips, configuration and revision. Reuse applicable evidence. Repeat a check when the change could invalidate it, the environment matters or independent confirmation is required.
