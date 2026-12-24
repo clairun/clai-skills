@@ -27,9 +27,9 @@ Treat descriptions, tests and prior conclusions as claims. Reproduce the decisiv
   Verify runtime rules such as overflow, path handling, time zones and exception types on the supported version.
 - Trace error and cleanup paths through partial writes, cancellation, timeout, retries and stale state.
   Check mixed versions, rollback, reverse migrations and disabled flags.
-- For each call to an outside system, check what the caller holds while waiting, such as locks, transactions and deadlines.
-  Who else queues behind it? What does the next caller do after a failure?
-- When something claims or binds a shared resource, check who can claim it first and who can release it.
+- For each call to an outside system, check which locks or transactions stay held and whether the wait is bounded.
+  Who queues behind it? After a failure, does the next caller retry immediately?
+- When something claims lasting ownership of a shared resource, such as an account or name, check who can claim it first and who can release it.
   What happens when either side is deleted? Can the rightful owner recover without manual repair?
 - List resource acquisition order in competing paths including implicit locks, triggers, foreign keys and lock upgrades.
   Test a deterministic interleaving with the real competing operation where possible.
