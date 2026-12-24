@@ -30,6 +30,7 @@ Specify observable acceptance criteria, evidence to collect and the reply format
 ## Request an independent review
 
 Require independent review before shipping code in any form. Review everything the exact revision changes at its destination, whoever wrote it.
+For a branch that will be merged, the destination is its merge target, never its previous head.
 When the delivery system generates the final commit, review the proposed result against fixed source and destination revisions.
 Repeat review if either changes.
 This includes pushing, opening or merging PRs, deploying, releasing, delivering a final patch directly or declaring work shipped.
@@ -37,7 +38,7 @@ Use a fresh task with a reviewer or another qualified independent review session
 Never request a review by messaging the task that produced the work. Send fixes there and reviews to new tasks.
 Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
 For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.
-Present any list of your fixes as claims to check, never as the scope.
+Present any list of fixes as claims to check, never as the scope.
 Send the repo, fixed destination base and candidate IDs, intended behavior, constraints, settled scope and CI coverage. Include this request in substance.
 
 > Review the entire range read-only. Challenge need, simplicity and correctness independently.
