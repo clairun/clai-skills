@@ -43,7 +43,7 @@ If the destination has its own rules, such as a store, production rollout, regul
 check what would block or break the change there.
 For risky changes seek distinct perspectives. Each covers the whole range under review, or its area when split, without the author's reasoning or prior verdicts.
 Send the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage.
-From one of those perspectives withhold intent, constraints, settled scope and which findings you expect or consider minor.
+From one of those perspectives withhold intent, settled scope and which findings you expect or consider minor.
 Decide afterwards which of its findings are settled. Include this request in substance.
 
 > Review the entire range read-only. Challenge need, simplicity and correctness independently.
@@ -59,7 +59,7 @@ Decide afterwards which of its findings are settled. Include this request in sub
 
 Check the returned scope, revision, evidence and result against every criterion. Challenge approvals with a counterexample.
 Reject approvals with contradictory findings or open questions. Require a corrected verdict. Resolve conflicting reports by direct checks, never by vote.
-For missing, failed, unfinished or unusable work, retry once with a sharper brief. It never counts as coverage.
+Missing, failed, unfinished or unusable work never counts as coverage. Retry it once with a sharper brief.
 Report any remaining gap and hold shipment without usable review.
 Record each finding as accepted, rejected with evidence or unresolved with its decision owner. Ask the user about minor changes.
 Send confirmed defects with the original constraints and reproduction back to the producing task, or the same agent if unreachable.
@@ -67,9 +67,9 @@ Before closing a confirmed defect, from any reviewer, search the whole change fo
 Report defects outside your assignment to the requester. Separate flaky checks and changed requirements from author errors.
 Verify fixes against both the original outcome and the failure. Reassess complexity after each revision.
 Once the whole change is reviewed, send every edit, including cleanup, to fresh review as its own range from the last reviewed revision,
-following its effects into the rest of the change. If the destination moves, check whether its new commits use what the change alters
-or alter what it relies on, and send any such interaction to fresh review.
-Repeat the whole review only if the destination changed what the change touches or the edits alter its design.
+following its effects into the rest of the change. If the destination moves, check whether its new commits use what the change alters,
+alter what it relies on or claim the same name or number, and send any such interaction to fresh review.
+Repeat the whole review when, and only when, the destination changed the same code or behavior the change edits or the edits alter its design.
 Carry forward settled decisions with reasons, leaving new evidence open.
 Require clear reviews and resolve all blockers, major issues and questions before shipping.
 If material problems persist after about three rounds, stop and ask how to proceed with a summary of fixes and remaining issues.
