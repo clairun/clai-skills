@@ -36,7 +36,8 @@ Treat descriptions, tests and prior conclusions as claims. Reproduce the decisiv
 
 ## Return a decision on a change
 
-Cover every applicable check, even after finding a defect. Search the whole scope for the same pattern as each defect. Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
+Cover every applicable check, even after finding a defect. Search the whole scope for the same pattern as each defect.
+Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
 residual risks and the cheapest decisive experiment. Treat missing evidence that could change the decision as an open question. Report actionable changes introduced by the patch. Skip style preferences.
 For each finding give severity, file and line or trace, trigger, impact and fix or decision needed.
 

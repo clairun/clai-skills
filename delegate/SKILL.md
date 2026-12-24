@@ -37,12 +37,14 @@ Never request a review by messaging the task that produced the work. Send fixes 
 Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
 Before shipping, the whole change needs a completed review of everything it changes at its destination, whoever wrote it.
 For a branch that means against its merge target, never its previous head. A list of fixes is a set of claims to check, never the scope.
-If it is too large for one reviewer to read properly, split it by area and account for every area.
+Later edits and destination moves follow Decide what to accept.
+If it is too large for one reviewer to read properly, split it by area and account for every area, including effects between areas.
 If the destination has its own rules, such as a store, production rollout, regulation or contract, have a reviewer who can read them
 check what would block or break the change there.
-For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.
-Give one only the repo, the IDs and the request below: no intent, settled decisions or severity guidance. Decide afterwards which of its findings are settled.
-Send every other reviewer the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage. Include this request in substance.
+For risky changes seek distinct perspectives. Each covers the whole range under review, or its area when split, without the author's reasoning or prior verdicts.
+Send the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage.
+From one of those perspectives withhold intent, constraints, settled scope and which findings you expect or consider minor.
+Decide afterwards which of its findings are settled. Include this request in substance.
 
 > Review the entire range read-only. Challenge need, simplicity and correctness independently.
 > Trace existing behavior and meaning through consumers. What is lost even by design? Try to disprove safety with a concrete case.
@@ -57,15 +59,17 @@ Send every other reviewer the repo, fixed base and candidate IDs, intended behav
 
 Check the returned scope, revision, evidence and result against every criterion. Challenge approvals with a counterexample.
 Reject approvals with contradictory findings or open questions. Require a corrected verdict. Resolve conflicting reports by direct checks, never by vote.
-For missing, failed or unusable work, retry once with a sharper brief. Report any remaining gap and hold shipment without usable review.
-A failed or unfinished review counts as no coverage.
+For missing, failed, unfinished or unusable work, retry once with a sharper brief. It never counts as coverage.
+Report any remaining gap and hold shipment without usable review.
 Record each finding as accepted, rejected with evidence or unresolved with its decision owner. Ask the user about minor changes.
 Send confirmed defects with the original constraints and reproduction back to the producing task, or the same agent if unreachable.
 Before closing a confirmed defect, from any reviewer, search the whole change for the same pattern.
 Report defects outside your assignment to the requester. Separate flaky checks and changed requirements from author errors.
 Verify fixes against both the original outcome and the failure. Reassess complexity after each revision.
 Once the whole change is reviewed, send every edit, including cleanup, to fresh review as its own range from the last reviewed revision,
-following its effects into the rest of the change. Repeat the whole review only if the destination changed what the change touches or the edits alter its design.
+following its effects into the rest of the change. If the destination moves, check whether its new commits use what the change alters
+or alter what it relies on, and send any such interaction to fresh review.
+Repeat the whole review only if the destination changed what the change touches or the edits alter its design.
 Carry forward settled decisions with reasons, leaving new evidence open.
 Require clear reviews and resolve all blockers, major issues and questions before shipping.
 If material problems persist after about three rounds, stop and ask how to proceed with a summary of fixes and remaining issues.
