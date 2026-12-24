@@ -29,7 +29,8 @@ Specify observable acceptance criteria, evidence to collect and the reply format
 
 ## Request an independent review
 
-Require independent review before shipping code in any form. Review the exact revision being delivered.
+Require independent review before shipping code in any form. Review the exact revision being delivered against the branch it will land in, including parts you did not write.
+When you add to a change that never had a full review, your additions alone are too narrow a scope.
 When the delivery system generates the final commit, review the proposed result against fixed source and destination revisions.
 Repeat review if either changes.
 This includes pushing, opening or merging PRs, deploying, releasing, delivering a final patch directly or declaring work shipped.
@@ -37,6 +38,7 @@ Use a fresh task with a reviewer or another qualified independent review session
 Never request a review by messaging the task that produced the work. Send fixes there and reviews to new tasks.
 Local commits, investigation and planning alone need no shipping review. Apply any stricter project rules.
 For risky changes seek distinct perspectives. Each reviews the whole change without the author's reasoning or prior verdicts.
+A list of what you fixed narrows attention to it. Offer it as claims to check, never as the scope.
 Send the repo, fixed base and candidate IDs, intended behavior, constraints, settled scope and CI coverage. Include this request in substance.
 
 > Review the entire range read-only. Challenge need, simplicity and correctness independently.
@@ -55,6 +57,7 @@ Reject approvals with contradictory findings or open questions. Require a correc
 For missing, failed or unusable work, retry once with a sharper brief. Report any remaining gap and hold shipment without usable review.
 Record each finding as accepted, rejected with evidence or unresolved with its decision owner. Ask the user about minor changes.
 Send confirmed defects with the original constraints and reproduction back to the producing task, or the same agent if unreachable.
+Before closing a confirmed defect, from any reviewer, search the whole change for the same pattern.
 Report defects outside your assignment to the requester. Separate flaky checks and changed requirements from author errors.
 Verify fixes against both the original outcome and the failure. Reassess complexity after each revision.
 Repeat fresh full review after every edit, including cleanup. Carry forward settled decisions with reasons, leaving new evidence open.
