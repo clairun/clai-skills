@@ -5,7 +5,7 @@ description: "Use to independently assess a change or claim, or audit a whole co
 # Review
 
 Stay read-only unless asked to fix. Identify the exact revision and scope. Prefer local history and files, then the remote diff.
-If the target is unreachable, report the gap. A review of work you wrote or tested yourself is a self-check.
+If the target or a rule you must judge against is unreachable, report the gap. A review of work you wrote or tested yourself is a self-check.
 Treat descriptions, tests and prior conclusions as claims. Reproduce the decisive observation and try to disprove it.
 
 ## Is this the right change?
@@ -36,7 +36,8 @@ Treat descriptions, tests and prior conclusions as claims. Reproduce the decisiv
 
 ## Return a decision on a change
 
-Cover every applicable check, even after finding a defect. Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
+Cover every applicable check, even after finding a defect. Search the whole scope for the same pattern as each defect.
+Give the exact revision, separate design and correctness conclusions, supporting evidence even when clean, unchecked paths,
 residual risks and the cheapest decisive experiment. Treat missing evidence that could change the decision as an open question. Report actionable changes introduced by the patch. Skip style preferences.
 For each finding give severity, file and line or trace, trigger, impact and fix or decision needed.
 
