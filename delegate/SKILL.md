@@ -6,9 +6,8 @@ description: "Use to assign work, judge the result and run independent reviews b
 
 ## Choose an owner
 
-Use the role that covers the work, including your own. Prefer the original author for implementation and fixes. Assign independent QA to a qualified tester who did not implement the change or to a fresh independent session.
-If doing another role's small edit costs less than routing it, say why, notify the owner and get it reviewed.
-Inside an assigned task, do the work yourself unless asked to split it. Flag any overlap with another role.
+Use the role that covers the work. If your role is to lead, assign the work to the members who cover it, including small edits and work inside a task assigned to you. If your role is to do the work, do it yourself unless asked to split it, and flag any overlap with another role.
+Prefer the original author for implementation and fixes. Assign independent QA to a qualified tester who did not implement the change or to a fresh independent session.
 Keep tightly coupled steps local when you own them. Run independent tasks together. Sequence dependent work and keep the final decision with the requester.
 CLAI tasks have separate sessions. Results arrive automatically, sometimes more than once. Inspect stalled runs before drawing conclusions.
 
