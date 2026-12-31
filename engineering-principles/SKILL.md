@@ -8,6 +8,7 @@ description: "Use for engineering decisions and a final check before others rely
 
 - Start with the outcome someone needs and the behavior they already rely on.
 - Check the current system first. Can an existing feature, library or simpler rule solve it?
+- Before adding state or workarounds, ask which part of the system owns the rule and whether it can enforce it directly.
 - Compare options against the same constraints. Explain which real failure or cost justifies extra machinery.
 - Surface broad changes and tradeoffs before acting. Leave product choices and irreversible decisions to their owner.
 - Own the result through every handoff. A tool's success or a colleague's confidence is a claim to check.
