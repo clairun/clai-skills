@@ -11,6 +11,8 @@ Before replacing a call, inspect its implementation at the installed version. Li
 Preserve each effect or surface the intended change and its impact. Reuse existing capabilities before adding helpers.
 Keep unrelated cleanup out of the diff. Explain what you left out for simplicity.
 
+- Use the language’s idioms, descriptive names and straightforward control flow in both code and tests.
+- Before adding an abstraction, identify the concrete problem it solves for today’s callers.
 - Validate external input at the boundary. Pass typed values inward without repeating checks.
 - Model ownership and valid states explicitly when flags or branches become hard to keep consistent.
 - Check retries, duplicate calls and recovery after partial writes. Make failures visible where callers can act.
