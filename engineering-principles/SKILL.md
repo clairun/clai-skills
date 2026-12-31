@@ -26,6 +26,7 @@ For work that crosses boundaries or informs someone else's action, read the fini
 
 - Does it answer the latest request and preserve unrelated work?
 - What behavior or meaning changed, even deliberately? Who depends on it?
+- Can another engineer find the rule, change it safely and see which tests protect it?
 - Does the evidence cover this version and the outcome at the point of use? Which checks skipped work?
 - Is there a remaining step you can take within scope? Take it and recheck affected claims.
 

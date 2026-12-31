@@ -42,6 +42,7 @@ residual risks and the cheapest decisive experiment. Treat missing evidence that
 For each finding give severity, file and line or trace, trigger, impact and fix or decision needed.
 
 - **REQUEST CHANGES** for a blocker (unsafe, broken or wrong design) or major issue (likely defect, risky gap or costly complexity).
+  Costly complexity can block approval even when tests pass. Show a likely edit and how the design makes it risky.
 - **NEEDS ANSWER** otherwise if any question remains open. State what evidence or decision is missing.
 - **APPROVE** only with no blocker, major issue or open question. Keep optional minor cleanup separate.
 
