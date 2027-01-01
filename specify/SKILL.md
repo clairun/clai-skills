@@ -24,7 +24,7 @@ Trace what survives the next refresh, retry or restart when applicable. Recommen
 
 Lead with the decision that changes the most. Explain its consequences and ask only for judgment or facts the user must supply.
 Offer defaults for reversible details. Leave unanswered choices open and continue with independent parts.
-When a decision changes, explain the change, replace the old rule and revise affected examples so only one answer remains.
+When an answer or decision changes the design, explain the change, replace the old rule and revise affected examples so only one answer remains.
 
 ## Capture what someone can verify
 
