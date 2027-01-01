@@ -14,7 +14,7 @@ Keep unrelated cleanup out of the diff. Explain what you left out for simplicity
 - Use the language’s idioms, descriptive names and straightforward control flow in both code and tests.
 - Before adding an abstraction, identify the concrete problem it solves for today’s callers.
 - Validate external input at the boundary. Pass typed values inward without repeating checks.
-- Model ownership and valid states explicitly when flags or branches become hard to keep consistent.
+- Choose data structures and interfaces that make ownership explicit and rule out invalid states and transitions.
 - Check retries, duplicate calls and recovery after partial writes. Make failures visible where callers can act.
 - Comment only to explain intent, an invariant or an external constraint. Keep it short and close to the code.
   Correct stale comments and avoid repeating rules or referring to temporary files or another repo's line numbers.

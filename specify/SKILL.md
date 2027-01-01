@@ -20,6 +20,7 @@ Show what someone gains and what someone else might lose.
 
 Before recommending your preferred option, challenge it on the same example. Try moving one input past a limit or delaying one event.
 Which solution would look right at first but fail here? Consider concurrent actions, delayed replies, partial data and recovery where relevant.
+Before adding special handling for an edge case, ask whether a simpler design could eliminate it.
 Trace what survives the next refresh, retry or restart when applicable. Recommend the simplest option that solves the problem.
 
 Lead with the decision that changes the most. Explain its consequences and ask only for judgment or facts the user must supply.
