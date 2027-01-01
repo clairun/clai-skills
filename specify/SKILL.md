@@ -15,12 +15,16 @@ If feasibility could reverse the recommendation, identify the smallest check and
 Keep unverified capabilities visible in the proposal.
 
 Walk the user through the experience before committing to a design. Show the actual words, inputs and outcomes where they matter.
-Compare viable options on the same example, including keeping today's behavior when useful. Recommend the simplest one that solves the problem.
-Show what someone gains and what someone else might lose. Try a case where your preferred option fails.
+Compare viable options on the same example, including keeping today's behavior when useful.
+Show what someone gains and what someone else might lose.
+
+Before recommending your preferred option, challenge it on the same example. Try moving one input past a limit or delaying one event.
+Which solution would look right at first but fail here? Consider concurrent actions, delayed replies, partial data and recovery where relevant.
+Trace what survives the next refresh, retry or restart when applicable. Recommend the simplest option that solves the problem.
 
 Lead with the decision that changes the most. Explain its consequences and ask only for judgment or facts the user must supply.
 Offer defaults for reversible details. Leave unanswered choices open and continue with independent parts.
-When an answer changes the design, revisit affected examples and explain what changed.
+When a decision changes, explain the change, replace the old rule and revise affected examples so only one answer remains.
 
 ## Capture what someone can verify
 
